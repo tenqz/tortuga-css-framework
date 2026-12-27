@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North Cove field survey · Coastbook</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../tortuga.css">
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="showcase.js"></script>
+</head>
+<body class="tg coastbook">
+  <a class="skip" href="#survey">Skip to survey</a>
+  <header class="masthead">
+    <div class="tg-container tg-cluster masthead-inner">
+      <a class="brand tg-cluster" href="#survey">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        Coastbook
+      </a>
+      <div class="tg-cluster preferences" role="group" aria-label="Display settings">
+        <label class="tg-sr-only" for="theme">Color theme</label>
+        <select id="theme" class="tg-input">
+          <option value="auto">System theme</option>
+          <option value="light">Light theme</option>
+          <option value="dark">Dark theme</option>
+        </select>
+        <button id="direction" type="button" class="tg-button tg-button--secondary" aria-label="Right-to-left layout" aria-pressed="false">RTL</button>
+      </div>
+    </div>
+  </header>
+  <main class="tg-container shell" id="survey" tabindex="-1">
+    <header class="survey-header">
+      <div class="location">Intertidal field survey</div>
+      <h1>North Cove</h1>
+      <p><bdi>Species observations along three shoreline stations.</bdi></p>
+    </header>
+    <div class="tg-grid">
+      <div class="tg-col-8 tg-stack">
+        <div class="tg-card overview">
+          <div class="summary-head tg-cluster">
+            <h2>Station totals</h2>
+            <span class="count-summary"><bdi><strong id="total">28</strong> sightings</bdi></span>
+          </div>
+          <div class="distribution" aria-hidden="true">
+            <span data-station="pools" style="flex-grow: 12"></span>
+            <span data-station="beach" style="flex-grow: 9"></span>
+            <span data-station="kelp" style="flex-grow: 7"></span>
+          </div>
+          <ul class="station-key tg-cluster" aria-label="Sightings by station">
+            <li><i data-station="pools" aria-hidden="true"></i>Tide pools <b data-count="pools">12</b></li>
+            <li><i data-station="beach" aria-hidden="true"></i>Pebble beach <b data-count="beach">9</b></li>
+            <li><i data-station="kelp" aria-hidden="true"></i>Kelp bed <b data-count="kelp">7</b></li>
+          </ul>
+        </div>
+        <section class="tg-card log" aria-labelledby="observations-title">
+          <div class="summary-head tg-cluster">
+            <h2 id="observations-title">Observations</h2>
+            <bdi id="entries" class="count-summary">4 entries</bdi>
+          </div>
+          <div class="tg-table-scroll" tabindex="0" role="region" aria-label="Observation table">
+            <table class="tg-table records">
+              <thead><tr><th scope="col">Species</th><th scope="col">Station</th><th scope="col" class="number">Count</th></tr></thead>
+              <tbody id="records">
+                <tr><th scope="row">Hermit crab</th><td>Tide pools</td><td class="number">8</td></tr>
+                <tr><th scope="row">Sandpiper</th><td>Pebble beach</td><td class="number">9</td></tr>
+                <tr><th scope="row">Sea urchin</th><td>Kelp bed</td><td class="number">7</td></tr>
+                <tr><th scope="row">Anemone</th><td>Tide pools</td><td class="number">4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <section class="tg-card tg-col-4 entry-card" aria-labelledby="add-title">
+        <h2 id="add-title">Add observation</h2>
+        <form id="observation" class="tg-stack">
+          <div class="tg-field">
+            <label for="species" class="tg-label">Species name</label>
+            <input id="species" name="species" class="tg-input" type="text" required maxlength="60" aria-describedby="species-hint">
+            <span id="species-hint" class="tg-hint"><bdi>Use a common or scientific name.</bdi></span>
+          </div>
+          <div class="tg-field">
+            <label for="station" class="tg-label">Station</label>
+            <select id="station" name="station" class="tg-input">
+              <option value="pools">Tide pools</option>
+              <option value="beach">Pebble beach</option>
+              <option value="kelp">Kelp bed</option>
+            </select>
+          </div>
+          <div class="tg-field">
+            <label for="quantity" class="tg-label">Count</label>
+            <input id="quantity" name="quantity" class="tg-input" type="number" inputmode="numeric" min="1" max="9999" step="1" value="1" required>
+          </div>
+          <button type="submit" class="tg-button">Add to log</button>
+        </form>
+        <div role="status" aria-live="polite" aria-atomic="true" id="status"><bdi></bdi></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
