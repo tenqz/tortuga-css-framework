@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Responsive columns · Tortuga CSS</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      background: #f7f5ef;
+      color: #23332d;
+      font: 16px/1.45 system-ui, sans-serif;
+    }
+
+    main { padding: 32px 0; }
+    header { margin-bottom: 20px; }
+    .framework, code, output {
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .framework { color: #396452; font-size: 15px; }
+    h1 {
+      margin: 4px 0;
+      font: 650 clamp(30px, 5vw, 52px)/1.12 system-ui, sans-serif;
+      letter-spacing: -.05em;
+    }
+    .viewport { font-size: 15px; color: #465f54; }
+    .sample {
+      border: 1px solid #9db7a7;
+      border-top: 5px solid #548a72;
+      border-radius: 6px;
+      background: #e6eee6;
+      color: #19382c;
+    }
+    .sample:nth-child(2) { border-color: #b7c3d8; border-top-color: #61769d; background: #e9edf5; color: #34425d; }
+    .sample:nth-child(3) { border-color: #d1ba98; border-top-color: #ac834b; background: #f3eadc; color: #5a452c; }
+    .sample-inner { padding: 16px 12px; }
+    code { display: block; font-size: 18px; font-weight: 650; }
+    .span { font-size: 14px; }
+    .sample output { display: block; margin-top: 12px; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <main class="container-fix">
+    <header>
+      <div class="framework">Tortuga CSS</div>
+      <h1>Responsive columns</h1>
+      <div class="viewport">Viewport <output id="viewport-width"></output></div>
+    </header>
+    <section class="clearfix" aria-label="Column widths">
+      <div class="pol3 sample">
+        <div class="sample-inner"><code>.pol3</code><span class="span">3 of 12 columns</span><output></output></div>
+      </div>
+      <div class="pol5 sample">
+        <div class="sample-inner"><code>.pol5</code><span class="span">5 of 12 columns</span><output></output></div>
+      </div>
+      <div class="pol4 sample">
+        <div class="sample-inner"><code>.pol4</code><span class="span">4 of 12 columns</span><output></output></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const panels = document.querySelectorAll(".sample");
+    function showWidths() {
+      document.querySelector("#viewport-width").value = window.innerWidth + " px";
+      for (const panel of panels) {
+        panel.querySelector("output").value = Math.round(panel.getBoundingClientRect().width) + " px";
+      }
+    }
+    showWidths();
+    window.addEventListener("resize", showWidths);
+  </script>
+</body>
+</html>
