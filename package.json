@@ -1,0 +1,41 @@
+{
+  "name": "@tenqz/tortuga-css",
+  "version": "1.0.0",
+  "description": "A scoped, CSS-only toolkit for container-responsive layouts, forms and tables.",
+  "license": "MIT",
+  "author": {
+    "name": "Oleg Patsay",
+    "email": "opatsay@gmail.com",
+    "url": "https://opatsay.com/"
+  },
+  "homepage": "https://github.com/tenqz/tortuga-css-framework#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tenqz/tortuga-css-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tenqz/tortuga-css-framework/issues"
+  },
+  "keywords": ["css", "grid", "container-queries", "components", "design-tokens", "rtl"],
+  "main": "./tortuga.css",
+  "style": "./tortuga.css",
+  "exports": {
+    ".": "./tortuga.css",
+    "./tortuga.css": "./tortuga.css",
+    "./min.css": "./dist/tortuga.min.css",
+    "./legacy.css": "./style.css",
+    "./style.css": "./style.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["**/*.css"],
+  "files": ["tortuga.css", "style.css", "dist/tortuga.min.css", "docs/reference.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:dist": "node scripts/build.mjs --check",
+    "test:package": "node scripts/check-package.mjs",
+    "test": "npm run check:dist && npm run test:package"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
