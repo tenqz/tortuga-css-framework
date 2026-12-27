@@ -25,3 +25,7 @@ Link `style.css` in your HTML, then choose column spans that add up to twelve:
   <div class="pol4">Four columns</div>
 </div>
 ```
+
+## Author
+
+[Oleg Patsay](https://opatsay.com/) · [opatsay@gmail.com](mailto:opatsay@gmail.com)
