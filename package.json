@@ -33,9 +33,11 @@
     "build": "node scripts/build.mjs",
     "check:dist": "node scripts/build.mjs --check",
     "test:package": "node scripts/check-package.mjs",
-    "test": "npm run check:dist && npm run test:package"
+    "test:browser": "playwright test",
+    "test": "npm run check:dist && npm run test:package && npm run test:browser"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "esbuild": "0.28.2"
   }
 }
