@@ -31,7 +31,7 @@
   }
 
   @supports (color: light-dark(black, white)) {
-    :where(.tg:not(.tg *)) {
+    :where(.tg:not(.tg *), .tg[data-tg-theme="auto"], .tg[data-tg-theme="dark"]) {
       --tg-canvas: light-dark(#f6f7f3, #101915);
       --tg-surface: light-dark(#ffffff, #19251f);
       --tg-text: light-dark(#15251f, #eef4ee);
@@ -45,10 +45,26 @@
       --tg-notice: light-dark(#275d4a, #a3e6c6);
       --tg-notice-bg: light-dark(#e8f4eb, #18382c);
     }
+
+    /* WebKit can paint light-dark() with the OS dark palette inside a light island. */
+    :where(.tg[data-tg-theme="light"]) {
+      --tg-canvas: #f6f7f3;
+      --tg-surface: #ffffff;
+      --tg-text: #15251f;
+      --tg-muted: #47594f;
+      --tg-border: #77877b;
+      --tg-primary: #165846;
+      --tg-on-primary: #ffffff;
+      --tg-primary-hover: #104435;
+      --tg-focus: #006bd6;
+      --tg-danger: #ad2537;
+      --tg-notice: #275d4a;
+      --tg-notice-bg: #e8f4eb;
+    }
   }
 
   @media (prefers-contrast: more) {
-    :where(.tg:not(.tg *)) {
+    :where(.tg:not(.tg *), .tg[data-tg-theme="auto"], .tg[data-tg-theme="light"], .tg[data-tg-theme="dark"]) {
       --tg-border: var(--tg-text);
       --tg-muted: var(--tg-text);
     }

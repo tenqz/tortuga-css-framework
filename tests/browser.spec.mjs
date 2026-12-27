@@ -276,9 +276,21 @@ test('system and explicit themes retain readable component text', async ({ page 
   const root = page.locator('.tg');
   await root.evaluate(el => { el.dataset.tgTheme = 'light'; });
   expect(await colors(page)).toEqual(light);
+  await root.evaluate(el => {
+    el.insertAdjacentHTML('beforeend', '<section class="tg" data-tg-theme="auto" data-sample="nested">Nested</section>');
+  });
+  const nested = page.locator('[data-sample="nested"]');
+  expect((await colors(page)).at(-1).background).toEqual(dark[0].background);
+  await nested.evaluate(el => { el.dataset.tgTheme = 'dark'; });
+  expect((await colors(page)).at(-1).background).toEqual(dark[0].background);
+  await nested.evaluate(el => { delete el.dataset.tgTheme; });
+  expect((await colors(page)).at(-1).background).toEqual(light[0].background);
+  await nested.evaluate(el => el.remove());
   await page.emulateMedia({ colorScheme: 'light' });
   await root.evaluate(el => { el.dataset.tgTheme = 'dark'; });
   expect(await colors(page)).toEqual(dark);
+  await root.evaluate(el => { el.style.setProperty('--tg-primary', 'rgb(102, 51, 153)'); });
+  await expect(page.getByRole('button')).toHaveCSS('background-color', 'rgb(102, 51, 153)');
   await expect(page.getByRole('table', { name: 'Results' })).toBeVisible();
 });
 
